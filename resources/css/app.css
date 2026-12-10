@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+    --font-stamp: 'Share Tech Mono', ui-monospace, monospace;
+
+    --color-wall: #e9ecef;
+    --color-ink: #16181c;
+    --color-muted: #6a707a;
+    --color-line: #d3d8de;
+    --color-stamp: #ff6a13;
+}
+
+@layer base {
+    body {
+        @apply bg-wall font-sans text-ink antialiased;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-stamp;
+    }
+}
+
+/* The date a disposable camera burns into the corner of a print. */
+.date-stamp {
+    font-family: var(--font-stamp);
+    color: var(--color-stamp);
+    letter-spacing: 0.08em;
+    text-shadow:
+        0 0 2px rgb(255 106 19 / 0.9),
+        0 0 10px rgb(255 106 19 / 0.55);
+}
+
+.print {
+    @apply bg-white p-2.5 pb-4 shadow-[0_1px_0_rgb(0_0_0/0.06),0_12px_24px_-16px_rgb(0_0_0/0.45)] transition-transform duration-200;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    a:hover > .print {
+        transform: translateY(-3px) rotate(-0.6deg);
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "/usr/local/bin/php",
+            "args": [
+                "/home/florian/Lerd/claude-bullshit-setup/artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}
